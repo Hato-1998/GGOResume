@@ -58,7 +58,7 @@
         <dd>Software Engineer</dd>
 
         <dt>기간</dt>
-        <dd>2022.10 ~ 2026.05 (3년 7개월)</dd>
+        <dd>2022.10 ~ 2026.05 (3년 8개월)</dd>
 
         <dt>직무</dt>
         <dd>
@@ -80,7 +80,8 @@
     <section class="key-contributions">
       <h2>프로젝트 상세</h2>
       <article class="project-hero">
-        <h1>[GDTS] 콜라보 이벤트 기믹 작업</h1>
+        <h1>[GDTS] 콜라보 그림자 기믹</h1>
+        <div class="project-tagline">진행 일차에 따라 해금되는 그림자 분신 퍼즐과 위치 전환</div>
         <h3><a href="projects/Collabo-Stage-Gimmick.html">세부 사항</a></h3>
       </article>
       <section class="project-overview">
@@ -99,10 +100,8 @@
 
           <div style="flex:1; min-width:280px;">
             <p>
-              스테이지 전체에서 사용하는 기믹으로 퀘스트의 진행도에 따라 기능들이 해금되는 구조<br><br>
-              스테이지 진행에서 완전 별도로 진행되는 기믹인 만큼, 플레이어가 퀘스트를 진행하거나 연출을 보는 등의 행동에서
-              기믹의 생성/제거가 용이했어야 했음<br><br>
-              진행도 마다 기믹의 기능이 추가되었기 때문에 기획자가 각 진행도에서 테스트 해볼 수 있도록 데이터를 분리해 관리하도록 작업
+              <strong>요구</strong>: 1~3일차 진행에 따라 분신 수와 위치 전환 기능이 해금됩니다. 스토리 연출에 들어가면 기믹은 사라지지 않고 멈춥니다.<br><br>
+              <strong>설계</strong>: idle·casting·spawn·wait 상태 기계가 스포너와 분신의 생애주기를 소유하도록 하고, 연출 진입과 영역 이탈을 상태 전이로 처리했습니다.
             </p>
           </div>
         </div>
@@ -127,6 +126,7 @@
 
       <article class="project-hero">
         <h1>[GDTS] 월드 20 미니게임</h1>
+        <div class="project-tagline">8각 터널 러너에서 타일을 재사용해 할당 부담을 줄였습니다</div>
         <h3><a href="projects/tunnel-run.html">세부 사항</a></h3>
       </article>
       <section class="project-overview">
@@ -145,8 +145,8 @@
 
           <div style="flex:1; min-width:280px;">
             <p>
-              오브젝트가 무한히 연결되어야 하는 구조적 특징으로 오브젝트 풀링이 중요 과제<br><br>
-              스테이지 구조가 기획자의 의도에 맞게 지속적으로 밸런싱 수정이 필요했었기에 데이터 파일로 별도 분리<br><br>
+              <strong>요구</strong>: 8각 터널 안을 달리며 좌우 입력으로 45도씩 회전합니다. 앞쪽 발판이 사라지는 구간과 QTE가 이어지고, 기획이 스테이지 구조 값을 계속 조정했습니다.<br><br>
+              <strong>설계</strong>: RingObjectPool과 커스텀 큐로 카메라 밖 타일을 재활용해 GC 스파이크와 프레임 불안정을 해소했습니다. 시스템을 모듈로 나누고 시스템 간 통신은 메인 시스템 한 곳에 모았으며, 스테이지 구조 값은 데이터 파일로 분리했습니다.<br><br>
             </p>
           </div>
         </div>
@@ -176,8 +176,8 @@
 
       <section class="project-overview">
         <ul style="margin-top: 0; padding-left: 40px;">
-          <li>비개발 직군(기획, 아트팀)을 위해 개발한 에디터 툴</li>
-          <li>기획과 아트팀의 작업 효율을 위해 수백 개의 게임 이펙트를 깔끔한 인터페이스에서 빠르게 검색하고 미리보기할 수 있도록 AI를 이용해 설계</li>
+          <li><strong>요구</strong>: 비개발 직군(기획, 아트팀)이 수백 개의 게임 이펙트를 빠르게 검색하고 미리보기할 수 있어야 했습니다.</li>
+          <li><strong>설계</strong>: 에디터 창 안에서 이펙트를 바로 렌더링하는 전용 뷰어로 만들고 미리보기 작업 흐름을 정리했습니다.</li>
         </ul>
       </section>
       
@@ -189,7 +189,7 @@
   </main>
 
   <footer>
-    <p>&copy; 2026 곽근오. 마지막 업데이트: 2026.08.</p>
+    <p>&copy; 2026 곽근오. 마지막 업데이트: 2026.11.18.</p>
   </footer>
 
   <script src="assets/js/theme-toggle.js"></script>
