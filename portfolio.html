@@ -45,39 +45,39 @@
     </article>
 
     <section class="portfolio-group">
-      <h3 class="portfolio-group-title">콩스튜디오</h3>
+      <h2 class="portfolio-group-title">콩스튜디오 · 가디언 테일즈</h2>
       <div class="projects-grid">
         <a href="projects/Collabo-Stage-Gimmick.html" class="project-card">
           <img src="assets/images/placeholders/GuardianTales.jpg" alt="클레바테스 콜라보 기믹" class="project-image">
-          <h3>콜라보 기믹</h3>
-          <div class="tagline">그림자 분신 퍼즐 &amp; 텔레포트</div>
+          <h3>클레바테스 · 그림자 분신</h3>
+          <div class="tagline">분신 생성과 위치 전환 퍼즐</div>
           <div class="project-meta">
             <span>Unity</span>
             <span>C# / Lua</span>
           </div>
-          <p class="project-description">FSM 기반 상태 관리, 데이터 주도 설계</p>
+          <p class="project-description">분신 수와 위치 전환 조건을 기획자와 함께 정하고, 기획자가 일차별 설정을 직접 바꿔 가며 테스트할 수 있게 했습니다.</p>
         </a>
 
         <a href="projects/tunnel-run.html" class="project-card">
           <img src="assets/images/placeholders/GuardianTales.jpg" alt="터널 런 미니게임" class="project-image">
           <h3>월드 20 미니게임</h3>
-          <div class="tagline">3D 무한 러너 &amp; QTE</div>
+          <div class="tagline">팔각형 터널을 45도씩 돌리는 러너</div>
           <div class="project-meta">
             <span>Unity</span>
-            <span>C#</span>
+            <span>C# / Lua</span>
           </div>
-          <p class="project-description">RingObjectPool</p>
+          <p class="project-description">같은 단면의 타일을 링 단위로 재사용해 반복 생성과 제거로 인한 GC 스파이크를 해소했습니다.</p>
         </a>
 
         <a href="projects/fx-preview-browser.html" class="project-card">
           <img src="assets/images/placeholders/GuardianTales.jpg" alt="FX Preview Browser" class="project-image">
           <h3>FX Preview Browser</h3>
-          <div class="tagline">사내 에디터 툴</div>
+          <div class="tagline">이펙트 검색과 미리보기</div>
           <div class="project-meta">
             <span>Unity Editor</span>
             <span>C#</span>
           </div>
-          <p class="project-description">PreviewRenderUtility, 에디터 시뮬레이션 수동 동기화</p>
+          <p class="project-description">파티클과 사내 애니메이터의 재생 시간을 맞춰 플레이 모드에 들어가지 않고도 이펙트를 비교할 수 있게 했습니다.</p>
         </a>
       </div>
     </section>
@@ -94,19 +94,30 @@
             <span>2인 (로직·백엔드 담당)</span>
             <span>Unity</span>
           </div>
-          <p class="project-description">반복 백트래킹 생성기 · 2단 폴백 · WebGL 리더보드</p>
+          <p class="project-description">리더보드 재열람 요청을 51회에서 약 2회로 줄여 반복 조회 후 점수 등록이 막히던 문제를 해결했습니다.</p>
         </a>
 
         <a href="projects/ue5-topdown-rpg.html" class="project-card">
           <p class="project-category">UNREAL ENGINE 5.7 · C++</p>
           <h3>Aura · UE5 Top-Down RPG</h3>
-          <div class="tagline">강의 기반 액션 RPG와 책임 분리</div>
+          <div class="tagline">GAS 기반 전투와 캐릭터 성장</div>
           <div class="project-meta">
             <span>2026.03–05</span>
             <span>개인 학습</span>
             <span>UE5</span>
           </div>
-          <p class="project-description">GAS 전투 · WidgetController / MVVM · GUID 기반 저장</p>
+          <p class="project-description">던전 이동 후 진행 상황이 초기화된 것처럼 보이는 오류를 추적해 저장 순서와 목적지 맵 검증을 개선했습니다.</p>
+        </a>
+
+        <a href="https://github.com/Hato-1998/3DProgamming-Portfolio/blob/main/docs/03-terrain.md" class="project-card">
+          <p class="project-category">DIRECT3D 11 · C++</p>
+          <h3>지형 선택과 편집 ↗</h3>
+          <div class="tagline">마우스로 3D 지형 편집</div>
+          <div class="project-meta">
+            <span>개인 학습</span>
+            <span>Direct3D 11</span>
+          </div>
+          <p class="project-description">마우스 위치에서 광선을 쏴 지형과 만나는 지점을 찾고, 선택한 셀의 높이와 색을 바꾼 뒤 정점 버퍼에 반영했습니다.</p>
         </a>
 
         <a href="https://youtu.be/j-3ZLWtTUk4" class="project-card">
@@ -118,7 +129,7 @@
             <span>KGCA</span>
             <span>UE5</span>
           </div>
-          <p class="project-description">3주, 5인 프로그래머 팀. Map / 서브 몬스터 / 이펙트 담당.</p>
+          <p class="project-description">프로그래머 5명이 3주간 개발했습니다. 맵과 서브 몬스터, 이펙트를 맡았습니다.</p>
         </a>
       </div>
     </section>
@@ -128,14 +139,14 @@
       <div class="projects-grid">
         <a href="projects/fps-roguelite.html" class="project-card">
           <p class="project-category">UNREAL ENGINE 5.8 · C++</p>
-          <h3>ProjectEGO</h3>
+          <h3>ProjectEW</h3>
           <div class="tagline">2인 협동 1인칭 퍼즐 플랫포머</div>
           <div class="project-meta">
             <span>2026.05 ~ 진행 중</span>
             <span>1인 개발</span>
             <span>UE5</span>
           </div>
-          <p class="project-description">서버 권위 조종권 교체 · 교체 중 요청의 서버 판정 검증 · AI 에이전트 개발 환경</p>
+          <p class="project-description">Windows 시험판 공개 · 공유 캐릭터의 조종권 이전과 서버 판정 검증</p>
         </a>
       </div>
     </section>
@@ -146,7 +157,7 @@
   </main>
 
   <footer>
-    <p>&copy; 2026 곽근오. 마지막 업데이트: 2026.12.10.</p>
+    <p>&copy; 2026 곽근오. 마지막 업데이트: 2026.12.21.</p>
   </footer>
 
   <script src="assets/js/theme-toggle.js"></script>

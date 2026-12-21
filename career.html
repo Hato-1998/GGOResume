@@ -62,17 +62,15 @@
 
         <dt>담당 업무</dt>
         <dd>
-          스테이지 종속 Quest 개발<br>
-          Quest 종속 미니게임 개발<br>
-          기믹 개발<br>
-          사내 에디터 툴 개발
+          가디언 테일즈 라이브 콘텐츠 개발<br>
+          Unity, C#, Lua로 퀘스트와 미니게임, 스테이지 기믹 구현<br>
+          기획·아트팀을 위한 Unity 에디터 도구 기획 및 개발
         </dd>
 
         <dt>참여 내역</dt>
         <dd>
-          월드 15 ~ 23 개발 참여 <br>
-          악몽 14 ~ 16 개발 참여<br>
-          2022년 이후 단편집 및 승급, 메모리얼 등 사이드 스토리 개발 참여
+          월드 15~23, 악몽 14~16<br>
+          단편집, 승급, 메모리얼 등 사이드 스토리
         </dd>
       </dl>
     </section>
@@ -80,105 +78,73 @@
     <section class="key-contributions">
       <h2>프로젝트 상세</h2>
       <article class="project-hero">
-        <h1>[GDTS] 콜라보 그림자 기믹</h1>
-        <div class="project-tagline">진행 일차에 따라 해금되는 그림자 분신 퍼즐과 위치 전환</div>
-        <h3><a href="projects/Collabo-Stage-Gimmick.html">세부 사항</a></h3>
+        <h1>가디언 테일즈 × 클레바테스</h1>
+        <div class="project-tagline">기획자와 함께 구체화한 그림자 분신 퍼즐</div>
+        <h3><a href="projects/Collabo-Stage-Gimmick.html">분신 동작과 설정 보기 →</a></h3>
       </article>
       <section class="project-overview">
         <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;">
-          <div style="flex:0 0 360px; width:360px;">
+          <div style="flex:0 1 360px; max-width:100%;">
             <iframe
-                    id="overview-video"
+                    id="overview-shadow"
                     width="100%"
                     style="aspect-ratio:16 / 9; border:0; border-radius:12px;"
                     src="https://www.youtube-nocookie.com/embed/u8asSqNxdyk?enablejsapi=1&start=1138"
-                    title="유튜브 영상"
+                    title="그림자 분신 퍼즐 플레이 영상"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowfullscreen>
             </iframe>
           </div>
 
-          <div style="flex:1; min-width:280px;">
+          <div style="flex:1 1 280px; min-width:0;">
             <p>
-              <strong>요구</strong>: 1~3일차 진행에 따라 분신 수와 위치 전환 기능이 해금됩니다. 분신은 스테이지 전체에서 반복해서 생성되고 제거되며, 스토리 연출에 들어가면 기믹은 사라지지 않고 멈춥니다.<br><br>
-              <strong>설계</strong>: idle·casting·spawn·wait 상태 기계가 스포너와 분신의 생애주기를 소유하도록 하고, 연출 진입과 영역 이탈을 상태 전이로 처리했습니다.
+              분신 수와 위치 전환 조건에 따라 퍼즐을 푸는 방법이 달라져 기획자와 함께 규칙을 정했습니다. 일차별 기능과 수치는 기획자가 직접 바꿔 가며 테스트할 수 있도록 데이터로 분리했습니다.<br><br>
+              스토리 연출이 시작되면 분신의 동작만 멈추고, 플레이어가 영역을 벗어나면 분신을 회수하도록 구현했습니다.
             </p>
           </div>
         </div>
-
-        <script src="https://www.youtube.com/iframe_api"></script>
-        <script>
-          let overviewPlayer;
-
-          function onYouTubeIframeAPIReady() {
-            overviewPlayer = new YT.Player('overview-video', {
-              events: {
-                onReady: function (event) {
-                  event.target.setVolume(25);
-                }
-              }
-            });
-          }
-        </script>
       </section>
       
       <hr style="border:0; border-top:1px solid rgba(255,255,255,0.12); margin:16px 0;">
 
       <article class="project-hero">
-        <h1>[GDTS] 월드 20 미니게임</h1>
-        <div class="project-tagline">8각 터널 러너에서 타일을 재사용해 할당 부담을 줄였습니다</div>
-        <h3><a href="projects/tunnel-run.html">세부 사항</a></h3>
+        <h1>가디언 테일즈 · 월드 20 미니게임</h1>
+        <div class="project-tagline">팔각형 터널의 구조를 활용한 최적화</div>
+        <h3><a href="projects/tunnel-run.html">링 재사용 과정 보기 →</a></h3>
       </article>
       <section class="project-overview">
         <div style="display:flex; gap:20px; align-items:flex-start; flex-wrap:wrap;">
-          <div style="flex:0 0 360px; width:360px;">
+          <div style="flex:0 1 360px; max-width:100%;">
             <iframe
-                    id="overview-video"
+                    id="overview-tunnel"
                     width="100%"
                     style="aspect-ratio:16 / 9; border:0; border-radius:12px;"
                     src="https://www.youtube-nocookie.com/embed/YUv4AB_B2E8?enablejsapi=1&start=109"
-                    title="유튜브 영상"
+                    title="월드 20 터널 미니게임 플레이 영상"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowfullscreen>
             </iframe>
           </div>
 
-          <div style="flex:1; min-width:280px;">
+          <div style="flex:1 1 280px; min-width:0;">
             <p>
-              <strong>요구</strong>: 8각 터널 안을 달리며 좌우 입력으로 45도씩 회전합니다. 앞쪽 발판이 사라지는 구간과 QTE가 이어지고, 기획이 스테이지 구조 값을 계속 조정했습니다.<br><br>
-              <strong>설계</strong>: RingObjectPool과 커스텀 큐로 카메라 밖 타일을 재활용해 GC 스파이크와 프레임 불안정을 해소했습니다. 시스템을 모듈로 나누고 시스템 간 통신은 메인 시스템 한 곳에 모았으며, 스테이지 구조 값은 데이터 파일로 분리했습니다.<br><br>
+              발판이 사라질 때 터널을 45도씩 돌려 길을 잇는 미니게임입니다. 초기에는 타일을 반복해서 생성하고 제거하다 보니 가비지 컬렉션(GC)이 발생할 때 화면이 끊겼습니다.<br><br>
+              같은 단면의 타일이 동시에 화면을 벗어난다는 점을 활용했습니다. 사라지는 연출은 타일별로 처리하고, 회수와 재사용은 링 단위로 묶어 GC 스파이크를 해소했습니다.
             </p>
           </div>
         </div>
-
-        <script src="https://www.youtube.com/iframe_api"></script>
-        <script>
-          let overviewPlayer;
-
-          function onYouTubeIframeAPIReady() {
-            overviewPlayer = new YT.Player('overview-video', {
-              events: {
-                onReady: function (event) {
-                  event.target.setVolume(25);
-                }
-              }
-            });
-          }
-        </script>
       </section>
 
       <hr style="border:0; border-top:1px solid rgba(255,255,255,0.12); margin:16px 0;">
 
       <article class="project-hero">
         <h1>FX Preview Browser</h1>
-        <h3><a href="projects/fx-preview-browser.html">세부 사항</a></h3>
+        <h3><a href="projects/fx-preview-browser.html">미리보기 구현 과정 보기 →</a></h3>
       </article>
 
       <section class="project-overview">
-        <ul style="margin-top: 0; padding-left: 40px;">
-          <li><strong>요구</strong>: 비개발 직군(기획·아트팀)이 수백 개의 게임 이펙트를 빠르게 검색하고 미리보기할 수 있어야 했습니다.</li>
-          <li><strong>설계</strong>: 에디터 창 안에서 이펙트를 바로 렌더링하는 전용 뷰어로 만들고 미리보기 작업 흐름을 정리했습니다.</li>
-        </ul>
+        <p>기획·아트팀은 연출에 쓸 이펙트를 찾을 때마다 프리팹을 하나씩 열어 봐야 했습니다. 수백 개의 이펙트를 한 창에서 검색하고 재생할 수 있는 Unity 에디터 도구를 직접 기획하고 개발했습니다.</p>
+        <p>사내 애니메이터의 움직임도 확인하고 싶다는 추가 요청을 받아 파티클과 애니메이터의 재생 시간을 맞췄습니다. 동료들은 플레이 모드에 들어가지 않고도 실제 게임에 가까운 모습으로 이펙트를 비교할 수 있게 됐습니다.</p>
       </section>
       
     </section>
@@ -189,9 +155,19 @@
   </main>
 
   <footer>
-    <p>&copy; 2026 곽근오. 마지막 업데이트: 2026.12.10.</p>
+    <p>&copy; 2026 곽근오. 마지막 업데이트: 2026.12.21.</p>
   </footer>
 
   <script src="assets/js/theme-toggle.js"></script>
+  <script>
+    function onYouTubeIframeAPIReady() {
+      for (const id of ['overview-shadow', 'overview-tunnel']) {
+        new YT.Player(id, {
+          events: { onReady: event => event.target.setVolume(25) }
+        });
+      }
+    }
+  </script>
+  <script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>

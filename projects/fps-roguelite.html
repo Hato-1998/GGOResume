@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ProjectEGO · 곽근오 포트폴리오</title>
+  <title>ProjectEW · 곽근오 포트폴리오</title>
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/main.css">
   <script>
@@ -40,7 +40,7 @@
     </div>
     <article class="project-hero">
     <p class="eyebrow">UNREAL / PERSONAL PROJECT</p>
-    <h1>ProjectEGO</h1>
+    <h1>ProjectEW</h1>
     <p class="project-tagline">2인이 신체 하나를 번갈아 조종하는 협동 1인칭 퍼즐 플랫포머</p>
     <p class="project-meta">개인 프로젝트 · Unreal Engine 5.8 · C++ · 2026.05 ~ 진행 중 · 1인 개발 · 공개 설계 기록 저장소 FPSRoguelite-Portfolio</p><a class="portfolio-source" href="https://github.com/Hato-1998/FPSRoguelite-Portfolio">GitHub 구조·설계 포트폴리오 ↗</a>
     </article>
@@ -48,7 +48,8 @@
     </nav>
     <section id="overview">
     <h2>개요</h2>
-    <p>2인(솔로는 두 역할 겸임)이 신체 하나를 번갈아 조종하는 협동 1인칭 퍼즐 플랫포머입니다. 교대는 조종하는 사람이 1·2 키로 하며, 교체에는 약 1초가 걸립니다.</p>
+    <p>두 사람이 한 몸을 번갈아 조종합니다. 한 사람이 총으로 앵커를 쏘면 다른 사람이 검의 로프를 걸어 이동합니다. 혼자서 두 역할을 모두 맡을 수도 있습니다.</p>
+    <p><a href="https://hato-1998.itch.io/project-ew">Windows 시험판 다운로드 ↗</a> · 2026년 12월 17일 공개 · 기둥 안팎을 오르며 관문을 통과하는 스테이지 1개</p>
     <p><strong>이 페이지의 범위</strong>: 리슨 서버 2인 협동에서 조종권을 넘기는 구조, 교체 중 요청의 서버 판정 검증, AI 에이전트 개발 환경을 정리했습니다.</p>
     </section>
 
@@ -56,7 +57,7 @@
     <h2>담당 작업</h2>
 <ul class="design-list">
     <li><strong>구조·네트워크</strong>: 조종권을 서버 권위로 관리하고, 교체 결과를 한 번에 복제하는 구조를 정했습니다.</li>
-    <li><strong>서버 판정 검증</strong>: 교체 중의 발사·베기·연결·앵커 회수 요청이 서버에서 막히는지 확인하고, 빠져 있던 서버 거절을 추가했습니다.</li>
+    <li><strong>서버 판정 검증</strong>: 교체 중의 발사·베기·연결·앵커 회수 요청이 서버에서 막히는지 확인하고, 누락된 서버 검사을 추가했습니다.</li>
     <li><strong>AI 에이전트 개발 환경</strong>: 모델별 역할, 작업 명세의 형식, 병합 전 검토 조건을 정했습니다.</li>
     </ul>
     </section>
@@ -70,8 +71,10 @@
     <dd>조종권은 서버의 게임 모드만 쓰는 파티 상태 하나에 두고, GameState로 복제합니다.</dd>
     <dt>교체 확정</dt>
     <dd>교체를 확정할 때는 한 서버 프레임 안에서 빙의·역할·운전자를 바꾸고 한 번에 복제합니다.</dd>
-    <dt>원격 기계의 조작 허용</dt>
-    <dd>원격 기계는 컨트롤러·역할·운전 스냅숏이 모두 도착한 뒤에만 조작을 허용합니다.</dd>
+    <dt>클라이언트 입력 시점</dt>
+    <dd>클라이언트에서는 컨트롤러와 역할, 서버가 보낸 조종자 정보가 모두 적용된 뒤에 입력을 받습니다.</dd>
+    <dt>12월 18일 개발판</dt>
+    <dd>공개 시험판 이후 교대 대기 시간을 없애고, 조종권이 넘어간 뒤 0.5초 동안만 재교대를 막았습니다. 두 사람의 동시 요청과 교대 직전 사망 등 자동화 시험 21건을 통과했습니다.</dd>
     <dt>실행 형태</dt>
     <dd>리슨 서버 2인 협동입니다.</dd>
     </dl>
@@ -81,14 +84,14 @@
     <section id="server-check">
     <h2>서버 판정 검증</h2>
     <article class="contribution-section">
-    <h3>교체 중 요청의 서버 거절</h3>
+    <h3>앵커 회수 요청 검증 (12월 9일)</h3>
     <dl class="case-record">
     <dt>교체 중 서버에서 막는 요청</dt>
-    <dd>교체 중에는 발사·베기·연결 요청을 클라이언트 입력 단계뿐 아니라 서버에서도 막습니다.</dd>
-    <dt>빠져 있던 서버 거절</dt>
-    <dd>앵커 회수는 클라이언트 입력 단계에서만 막히고 서버는 요청을 받아들이고 있던 것을 찾아, 교체의 한쪽인 슬롯이 보낸 회수 요청을 서버가 거절하도록 추가했습니다.</dd>
+    <dd>당시에는 교체에 약 1초가 걸렸고, 그동안 서버가 발사·베기·연결 요청을 거절했습니다.</dd>
+    <dt>누락된 서버 검사</dt>
+    <dd>클라이언트가 교대 중 앵커 회수를 막아도 서버는 회수 요청을 받아들이고 있었습니다. 서버가 요청을 처리하는 시점에 해당 슬롯이 교대 중이면 회수를 거절하도록 수정했습니다.</dd>
     <dt>확인 방법</dt>
-    <dd>입력 단계를 건너뛰고 조작된 회수 RPC를 원격 기계에서 직접 보내는 자동화 시험을 무지연·표준 지연 조건에서 실행해 서버 거절을 확인했습니다(커밋 c36e63864, 2026-12-09).</dd>
+    <dd>클라이언트의 입력 처리를 거치지 않고 회수 RPC를 직접 보내는 자동화 시험을 무지연·표준 지연 조건에서 실행해 서버 거절을 확인했습니다(커밋 c36e63864, 2026-12-09).</dd>
     </dl>
     </article>
     </section>
@@ -118,8 +121,8 @@
     <dl class="case-record">
     <dt>확인함</dt>
     <dd>에디터 빌드 성공, 자동화 시험 EgoWeapon 516/516 통과(2026-12-09, 커밋 c36e63864). 서버 거절은 조작된 RPC를 보내는 자동화 시험으로 확인했습니다.</dd>
-    <dt>남음</dt>
-    <dd>이 변경은 사용자 플레이로 확인하지 않았습니다. 진행 중인 프로젝트이며, 이 페이지에 적은 범위 밖은 주장하지 않습니다.</dd>
+    <dt>개발판 검증</dt>
+    <dd>12월 18일 교대 변경은 개발판의 자동화 시험으로 확인했습니다. 공개 시험판에는 이 변경이 포함되지 않았으며, 실제 두 플레이어가 느끼는 지연은 이 시험으로 평가하지 않았습니다.</dd>
     <dt>판독 기준</dt>
     <dd>설계 승인, 코드 구현, 실행 검증은 서로 다른 주장으로 구분합니다. 시험 개수를 합쳐 게임 전체의 완성도로 해석하지 않습니다.</dd>
     </dl>
@@ -130,7 +133,7 @@
     <p class="source-note">서버 판정 검증과 AI 개발 환경의 상세는 <a href="https://github.com/Hato-1998/FPSRoguelite-Portfolio">공개 설계 기록 저장소(FPSRoguelite-Portfolio)</a>의 04·07 문서에 있습니다.</p>
   </main>
   <footer>
-    <p>&copy; 2026 곽근오. 마지막 업데이트: 2026.12.10.</p>
+    <p>&copy; 2026 곽근오. 마지막 업데이트: 2026.12.21.</p>
     </footer>
   <script src="../assets/js/theme-toggle.js"></script>
 </body>

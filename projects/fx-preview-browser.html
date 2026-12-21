@@ -37,55 +37,32 @@
 
   <main>
     <div class="breadcrumb">
-      <a href="../index.html">← 메인으로</a>
+      <a href="../portfolio.html">← 포트폴리오</a>
     </div>
 
     <article class="project-hero">
       <h1>FX Preview Browser</h1>
-      <div class="project-tagline">사내 에디터 툴</div>
+      <div class="project-tagline">가디언 테일즈 기획·아트팀을 위한 Unity 에디터 도구</div>
     </article>
 
     <section class="project-overview">
       <h2>개요</h2>
-      <p>
-        비개발 직군(기획·아트팀)을 위해 개발한 에디터 툴 <br><br>
-        기획·아트팀의 작업 효율을 위해 수백 개의 게임 이펙트를 깔끔한 인터페이스에서 빠르게 검색하고 미리보기할 수 있도록 설계
-      </p>
+      <p>프로젝트에는 이펙트가 수백 개 있었습니다. 기획·아트팀은 찾는 이펙트의 이름을 정확히 모르면 비슷한 이름의 프리팹을 하나씩 열어 플레이 모드에서 재생해 봐야 했습니다. 이 과정을 줄이기 위해 Unity 에디터 안에서 이펙트를 검색하고 바로 재생할 수 있는 도구를 직접 기획하고 개발했습니다.</p>
     </section>
 
     <section class="key-contributions">
       <h2>핵심 기여</h2>
 
       <article class="contribution-section">
-        <h3>기획/아트 파이프라인 개선을 위한 에디터 툴 개발</h3>
-        <p>
-          수백 개의 이펙트 프리팹을 에디터 창에서 즉시 렌더링하고 확인할 수 있는 전용 FX 뷰어를 개발하여 비개발 직군의 작업 효율을 향상
-        </p>
-        <p class="aux">
-          이전에는 이펙트를 하나씩 열어 확인해야 하는 불편이 있다는 의견을 받아 이 툴을 만들었습니다.
-          이 툴 덕분에 목록 검색으로 빠르게 검토할 수 있게 되었습니다.
-        </p>
+        <h3>검색 목록에서 선택한 이펙트를 같은 창에서 재생</h3>
+        <p>여러 후보를 빠르게 비교하려면 목록에서 이펙트를 바꿀 때마다 바로 움직임을 볼 수 있어야 한다고 생각했습니다.</p>
+        <p><code>PreviewRenderUtility</code>로 미리보기용 카메라와 조명을 구성했습니다. 목록에서 이펙트를 선택하면 같은 창에서 재생되고 마우스로 시점을 이동하거나 회전하고 확대할 수 있도록 했습니다.</p>
       </article>
 
       <article class="contribution-section">
-        <h3>PreviewRenderUtility 기반 독립 렌더링 환경 구축</h3>
-        <p>
-          에디터 윈도우 내부에 가상 카메라와 조명을 세팅하고 마우스 입력(Pan, Orbit, Zoom) 처리 로직을 구현하여 직관적인 UX를 제공
-        </p>
-        <p class="aux">
-          PreviewRenderUtility를 통해 별도의 Preview 창을 만들어 작업하였습니다.
-        </p>
-      </article>
-
-      <article class="contribution-section">
-        <h3>에디터 환경 내 시뮬레이션 수동 동기화</h3>
-        <p>
-          플레이 모드가 아닌 상태에서도 ParticleSystem.Simulate와 CustomAnimator에 deltaTime을 주입하여 인게임에 가까운 시각적 피드백을 구현
-        </p>
-        <p class="aux">
-          기획·아트팀에서 추가적인 요청이 들어와 에디터의 CustomAnimator의 시뮬레이션을 위해 
-          정지 상태에서도 파티클 시뮬레이션을 수동으로 진행시켜 인게임에 가까운 모습으로 미리 볼 수 있게 했습니다.
-        </p>
+        <h3>파티클만 움직이던 미리보기 개선</h3>
+        <p>기획·아트팀에서 사내 애니메이터로 제어하는 움직임도 확인하고 싶다는 요청을 받았습니다. 해당 이펙트를 열어 보니 파티클은 재생됐지만 애니메이터가 제어하는 부분은 멈춰 있어 게임에서 보던 모습과 달랐습니다.</p>
+        <p>화면을 갱신할 때마다 <code>ParticleSystem.Simulate</code>와 <code>CustomAnimator.UpdateFrame</code>에 같은 시간 간격을 전달했습니다. 재생이 끝나면 처음부터 다시 재생하도록 해, 플레이 모드에 들어가지 않고도 두 요소가 함께 움직이는 모습을 비교할 수 있게 했습니다.</p>
       </article>
     </section>
 
@@ -101,12 +78,12 @@
     </section>
 
     <div class="breadcrumb breadcrumb-bottom">
-      <a href="../index.html">← 메인으로</a>
+      <a href="../portfolio.html">← 포트폴리오</a>
     </div>
   </main>
 
   <footer>
-    <p>&copy; 2026 곽근오. 마지막 업데이트: 2026.12.10.</p>
+    <p>&copy; 2026 곽근오. 마지막 업데이트: 2026.12.21.</p>
   </footer>
 
   <script src="../assets/js/theme-toggle.js"></script>
